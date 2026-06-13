@@ -1,0 +1,251 @@
+# Angular AI Test Generator
+
+AI-powered automated test case generation tool for Angular applications.
+
+This utility scans Angular source code, analyzes components and services, and generates Jasmine/Karma test cases using Large Language Models (LLMs) through Groq.
+
+The tool is designed to run independently from Angular applications and can be reused across multiple projects.
+
+---
+
+# Features
+
+* Angular 17+ support
+* Angular 21 standalone component support
+* Service test generation
+* Component test generation
+* Jasmine/Karma test creation
+* Bulk project scanning
+* AI-powered test generation using Groq
+* Automatic spec file updates
+* Backup existing test files before modification
+* Reusable across multiple Angular projects
+
+---
+
+# Architecture
+
+```text
+angular-test-gen/
+│
+├── package.json
+├── .env
+├── ai-generator.js
+├── analyze-and-generate-tests.js
+├── bulk-generate.js
+├── prompts/
+└── node_modules/
+```
+
+The generator is maintained separately from Angular applications and can be executed against any Angular codebase.
+
+---
+
+# Installation
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd angular-test-gen
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Required packages:
+
+```bash
+npm install groq-sdk dotenv glob ts-morph
+```
+
+---
+
+# Environment Configuration
+
+Create a `.env` file in the project root.
+
+```env
+GROQ_API_KEY=your_api_key
+GROQ_MODEL=llama-3.1-8b-instant
+```
+
+Supported models:
+
+```env
+GROQ_MODEL=llama-3.1-8b-instant
+```
+
+```env
+GROQ_MODEL=qwen-qwq-32b
+```
+
+```env
+GROQ_MODEL=llama-3.3-70b-versatile
+```
+
+---
+
+# Usage
+
+## Generate Tests for a Single File
+
+```bash
+node analyze-and-generate-tests.js "<source-file.ts>" "<source-file.spec.ts>"
+```
+
+Example:
+
+```bash
+node analyze-and-generate-tests.js \
+"src/app/sample/sample.component.ts" \
+"src/app/sample/sample.component.spec.ts"
+```
+
+---
+
+## Generate Tests for an Entire Angular Project
+
+```bash
+node bulk-generate.js "<path-to-angular-src-app>"
+```
+
+Example:
+
+```bash
+node bulk-generate.js "C:/Projects/MyAngularApp/src/app"
+```
+
+---
+
+# Processing Flow
+
+1. Scan Angular source files
+2. Identify matching spec files
+3. Read component/service source code
+4. Read existing test files
+5. Send context to AI model
+6. Generate Jasmine/Karma tests
+7. Backup existing spec files
+8. Write generated test cases
+9. Execute Angular test suite
+
+---
+
+# Supported Artifacts
+
+The generator can process:
+
+* Components
+* Standalone Components
+* Services
+* Interfaces (analysis only)
+* Directives
+* Pipes
+* Signal-based components
+* Dependency Injection patterns
+* RxJS Observables
+
+---
+
+# Backup Strategy
+
+Before updating a spec file, a backup copy is created.
+
+Example:
+
+```text
+component.spec.ts
+component.spec.ts.backup
+```
+
+This allows recovery if generated tests need review.
+
+---
+
+# Running Generated Tests
+
+Navigate to the Angular application root and execute:
+
+```bash
+ng test
+```
+
+---
+
+# Troubleshooting
+
+## Missing API Key
+
+Error:
+
+```text
+GROQ_API_KEY environment variable is missing or empty
+```
+
+Resolution:
+
+Verify `.env` exists and contains:
+
+```env
+GROQ_API_KEY=your_api_key
+```
+
+---
+
+## Rate Limit Reached
+
+Error:
+
+```text
+429 rate_limit_exceeded
+```
+
+Resolution:
+
+* Wait for quota reset
+* Use a smaller model
+* Upgrade Groq quota
+
+Recommended model:
+
+```env
+GROQ_MODEL=llama-3.1-8b-instant
+```
+
+---
+
+## Module Resolution Errors
+
+Verify all required files exist:
+
+```text
+ai-generator.js
+analyze-and-generate-tests.js
+bulk-generate.js
+package.json
+```
+
+---
+
+# Future Enhancements
+
+* Branch coverage generation
+* Coverage report integration
+* Test gap analysis
+* Automatic failure correction
+* Gemini integration
+* Ollama integration
+* Multi-model fallback support
+* CI/CD pipeline integration
+* Angular Signal-aware test generation
+* Coverage-driven test generation
+
+---
+
+# Intended Usage
+
+This tool is intended to automate the generation of Angular unit tests across multiple projects and reduce manual effort in creating and maintaining Jasmine/Karma test suites.

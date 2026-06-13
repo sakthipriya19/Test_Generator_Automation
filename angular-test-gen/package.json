@@ -1,0 +1,57 @@
+{
+  "name": "angular-test-gen",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI-powered Jasmine/Karma test generator for Angular applications using Groq LLMs",
+  "main": "bulk-generate.js",
+  "bin": {
+    "angular-test-gen": "./bin/cli.js",
+    "atg": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "ai-generator.js",
+    "analyze-and-generate-tests.js",
+    "angular21-parser.js",
+    "bulk-generate.js",
+    "config-manager.js",
+    "debug-scanner.js",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./bulk-generate.js",
+    "./analyze": "./analyze-and-generate-tests.js",
+    "./ai": "./ai-generator.js",
+    "./config": "./config-manager.js",
+    "./scanner": "./debug-scanner.js"
+  },
+  "scripts": {
+    "generate": "node bulk-generate.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "angular",
+    "testing",
+    "jasmine",
+    "karma",
+    "ai",
+    "test-generator",
+    "unit-test",
+    "automation",
+    "groq",
+    "llm",
+    "angular-testing",
+    "test-automation",
+    "code-generation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "glob": "^13.0.6",
+    "groq-sdk": "^1.2.1",
+    "ts-morph": "^28.0.0"
+  }
+}
